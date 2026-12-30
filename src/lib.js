@@ -7,6 +7,7 @@ const DEFAULTS = {
   pausedUntil: 0, // epoch ms
 };
 
+// Parses text as an http(s) URL, assuming https if no scheme is given; null if invalid
 function parseUrl(text) {
   try {
     const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`);
@@ -16,6 +17,7 @@ function parseUrl(text) {
   }
 }
 
+// Removes the optional trailing dot from a hostname
 function cleanHost(hostname) {
   return hostname.replace(/\.$/, "");
 }
@@ -44,15 +46,18 @@ function parseList(text, parse) {
   return { values: [...values], invalid };
 }
 
+// True if the URL is on a blocked site or one of its subdomains.
 function isBlocked(url, blocked) {
   const host = cleanHost(new URL(url).hostname);
   return blocked.some((b) => host === b || host.endsWith(`.${b}`));
 }
 
+// Returns the targets that aren't themselves blocked.
 function usableTargets({ targets, blocked }) {
   return targets.filter((t) => !isBlocked(t, blocked));
 }
 
+// True if redirecting is turned on and not paused.
 function isActive({ enabled, pausedUntil }, now = Date.now()) {
   return enabled && now >= pausedUntil;
 }

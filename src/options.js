@@ -1,13 +1,16 @@
 "use strict";
 
+// Shorthand for getElementById.
 const $ = (id) => document.getElementById(id);
 
+// Fills the form with the saved lists.
 async function load() {
   const { blocked, targets } = await browser.storage.local.get(DEFAULTS);
   $("blocked").value = blocked.join("\n");
   $("targets").value = targets.join("\n");
 }
 
+// Validates and saves both lists, then reports the result.
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const blocked = parseList($("blocked").value, parseBlocked);
@@ -33,5 +36,6 @@ $("form").addEventListener("submit", async (event) => {
   $("message").textContent = messages.join("\n");
 });
 
+// Clears the old message once the user starts editing.
 $("form").addEventListener("input", () => { $("message").textContent = ""; });
 load();
