@@ -1,0 +1,16 @@
+:root { color-scheme: light dark; --accent: #2f7d6b; }
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; }
+h1 { font-size: 1.3em; margin: 0 0 .5em; }
+button { font: inherit; padding: .4em .8em; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.popup { width: 250px; padding: 14px; }
+.popup button { width: 100%; margin-top: 6px; }
+.row { display: flex; gap: 6px; }
+
+.options { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+.options label { display: block; font-weight: 600; margin-top: 1.4em; }
+.options .hint { margin: 0 0 .4em; opacity: .75; }
+textarea { width: 100%; box-sizing: border-box; font: 14px/1.5 monospace; padding: 8px; }
+#message { white-space: pre-line; }

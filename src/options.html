@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Habit Redirect settings</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+  <h1>Habit Redirect</h1>
+  <form id="form">
+    <label for="blocked">Blocked sites</label>
+    <p class="hint">One per line. The whole site is blocked, including subdomains.</p>
+    <textarea id="blocked" rows="8" placeholder="scroll-fest.com&#10;doomscroller.net" spellcheck="false"></textarea>
+
+    <label for="targets">Redirect targets</label>
+    <p class="hint">One per line. One is picked at random each time. Links to specific pages work.</p>
+    <textarea id="targets" rows="8" placeholder="wikipedia.org/wiki/Special:Random&#10;language-a-language.com" spellcheck="false"></textarea>
+
+    <p><button class="primary">Save</button></p>
+    <p id="message" role="status"></p>
+  </form>
+  <script src="lib.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

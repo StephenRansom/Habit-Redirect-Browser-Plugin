@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Habit Redirect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <h1>Habit Redirect</h1>
+  <div id="status" role="status"></div>
+  <div id="active-controls" hidden>
+    <div class="row">
+      <button data-pause="5">5 min</button>
+      <button data-pause="15">15 min</button>
+      <button data-pause="60">1 hour</button>
+    </div>
+    <button id="off">Turn off</button>
+  </div>
+  <button id="resume" class="primary" hidden>Resume redirecting</button>
+  <button id="settings">Edit lists</button>
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
